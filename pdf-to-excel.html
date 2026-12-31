@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<title>PDF to Excel online, free and without upload | Panna PDF</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Pull tables out of a PDF into an Excel XLSX file.">
+<meta property="og:title" content="PDF to Excel online, free and without upload | Panna PDF">
+<meta property="og:description" content="Pull tables out of a PDF into an Excel XLSX file.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="canonical" href="https://jitinvijay1991-cmyk.github.io/panna-pdf/pdf-to-excel">
+<meta property="og:url" content="https://jitinvijay1991-cmyk.github.io/panna-pdf/pdf-to-excel">
+<meta property="og:image" content="https://jitinvijay1991-cmyk.github.io/panna-pdf/icon.png">
+<style>@font-face{font-family:"Baloo 2";font-weight:600 700;src:url(baloo-700.woff2) format("woff2")}
+@font-face{font-family:Mukta;font-weight:400;src:url(mukta-dev-400.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:Mukta;font-weight:400;src:url(mukta-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+20AC,U+2122}
+@font-face{font-family:Mukta;font-weight:500;src:url(mukta-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+20AC,U+2122}
+@font-face{font-family:Mukta;font-weight:700;src:url(mukta-dev-700.woff2) format("woff2");unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:Mukta;font-weight:700;src:url(mukta-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+20AC,U+2122}
+.about{border-top:1px solid var(--line);padding-block:34px 48px}.about .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px}.about ol{margin:10px 0 0;padding-left:22px}.about li{margin-bottom:6px}.about h3{margin:0 0 4px}.about p+h3{margin-top:18px}.about div>h2{margin-bottom:12px}.legal{max-width:760px;padding-block:36px 60px}.legal h2{margin:28px 0 8px}.legal p,.legal li{margin-bottom:10px}.foot{margin-top:22px;display:flex!important;flex-wrap:wrap;gap:6px 20px;border-top:1px solid #ffffff26;padding-top:16px}.foot a{color:#fff}</style>
+<style>
+/* Emerald sheet: "panna" is both page and emerald. White paper leads, one fresh emerald marks actions, marigold only marks a selection. */
+:root{color-scheme:light dark;--em:light-dark(#066649,#0a6348);--em2:light-dark(#08805c,#0d7a59);--link:light-dark(#08704f,#6fd9b3);--bg:light-dark(#fff,#111917);--bar:light-dark(#fff,#17221f);--tint:light-dark(#e4f5ed,#15302a);--soft:light-dark(#f1f7f4,#1c2a26);--line:light-dark(#d9e4df,#30423c);--ink:light-dark(#14211c,#e9f1ee);--mute:light-dark(#50625a,#a8bab3);--deep:light-dark(#0a3a2c,#0b1512);--gold:#f2b632;--red:light-dark(#b3261e,#ff9c93);--desk:light-dark(#e6ecea,#0a100e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Mukta,"Segoe UI",system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,.brand{font-family:"Baloo 2",Mukta,system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:26px}h3{font-size:19px}p{margin:0}a{color:var(--link)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
+input:not([type=checkbox],[type=range],[type=color],[type=radio]),select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--em2)}input[type=range]{width:100%;accent-color:var(--em2);height:28px}input[type=color]{width:48px;height:40px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+:focus-visible{outline:3px solid light-dark(#2fb489,#6fd9b3);outline-offset:2px}
+.btn{min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:500}.btn:hover{background:var(--soft)}
+.go{background:var(--em2);border-color:var(--em2);color:#fff;font-weight:700}.go:hover{background:var(--em)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.pad{padding-inline:max(5vw,16px)}.in{max-width:1240px;margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-tool="pdf-to-excel">
+<style>
+header{background:var(--bar);color:var(--ink);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+header .in{display:flex;align-items:center;gap:20px;min-height:60px}
+.brand{font-size:25px;font-weight:700;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:9px;white-space:nowrap}
+header nav{display:flex;gap:4px;margin-left:auto}header nav a{color:var(--ink);font-weight:500;text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap}header nav a:hover{background:var(--tint);color:var(--link)}
+@media(max-width:760px){header nav a:not(.all){display:none}}
+</style>
+<header class="pad"><div class="in">
+<a class="brand" href="./"><svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M7 1h16l6 7v18l-6 7H7l-6-7V8z" fill="#08805c"/><path d="M10 7h10l3 4v12l-3 4H10l-3-4V11z" fill="#1fae83"/><path d="M10 7h10l-3 5h-4zM7 11l3-4 3 5v10l-3 5-3-4z" fill="#8fe6c8"/></svg>Panna PDF</a>
+<nav aria-label="Main"><a href="merge-pdf">Merge</a><a href="compress-pdf">Compress</a><a href="edit-pdf">Edit</a><a href="pdf-to-word">PDF to Word</a><a class="all" href="./#tools">All tools</a></nav>
+</div></header>
+<main id="main" style="flex:1">
+<style>
+.hero{background:var(--tint);color:var(--ink);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;padding-block:36px 0}
+.hero p{font-size:18px;margin-top:12px;max-width:34em;color:var(--mute)}
+.hero svg.gem{width:100%;max-width:470px;display:block;margin:0 auto -34px}
+.dropbig{margin:24px 0 40px;border:2px dashed light-dark(#7cc9ae,#3b7f69);border-radius:14px;background:var(--bg);padding:26px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.dropbig.over,.drop.over{border-color:var(--em2);border-style:solid;background:var(--tint)}.dropbig small{font-size:15px;color:var(--mute)}
+@media(max-width:700px){.hero .in{grid-template-columns:minmax(0,1fr);padding-top:26px}.hero svg.gem{max-width:250px;margin-top:-22px}.dropbig{margin-bottom:20px;padding:20px}}
+</style>
+<section id="home-view" hidden>
+<div class="hero pad"><div class="in">
+<div><h1>Every PDF job, done on your own device</h1><p>Edit, merge, compress, sign and convert. Your files are never uploaded: all the work happens inside this browser tab.</p>
+<div class="dropbig" id="homedrop"><button class="btn go" id="homepick">Choose files</button><small>or drop them here, and we show the tools that fit</small><input type="file" id="homefile" multiple hidden></div></div>
+<svg class="gem" viewBox="0 0 470 430" role="img" aria-label="Sheets of paper folding into a cut emerald"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c9f7e6"/><stop offset="1" stop-color="#4fd0a6"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#35c496"/><stop offset="1" stop-color="#0f8f69"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dff1e9"/></linearGradient></defs>
+<path d="M20 430 70 300h345l45 130z" style="fill:light-dark(#bfe4d6,#0d231d)"/>
+<g transform="rotate(-13 180 240)"><path d="M58 66h190l44 44v270H58z" fill="#a9d9c7"/><path d="M248 66v44h44z" fill="#6fb79d"/><g fill="#7cc0a8"><path d="M82 100h120v10H82zM82 126h90v10H82zM82 336h170v10H82z"/></g></g>
+<g transform="rotate(10 300 240)"><path d="M182 48h190l44 44v282H182z" fill="#d3ecdf"/><path d="M372 48v44h44z" fill="#8fcab3"/><path d="M340 330h54v24h-54z" fill="#ffc233"/><path d="M206 78h110v10H206z" fill="#9ccfba"/></g>
+<path d="M118 40h200l56 56v294H118z" fill="url(#g3)"/><path d="M318 40v56h56z" fill="#a8d8c5"/><path d="M318 96h56l-20 18z" fill="#c4dfd3"/>
+<path d="M142 66h120v11H142zM142 90h84v11h-84z" fill="#b5d9ca"/>
+<path d="M190 132h112l40 46v124l-40 46H190l-40-46V178z" fill="#0b7a5b"/>
+<path d="M190 132h112l-18 34h-76z" fill="url(#g1)"/><path d="M302 132l40 46-32 14-26-26z" fill="#2fbd90"/><path d="M190 132l-40 46 32 14 26-26z" fill="#e6fff6"/><path d="M150 178v124l32-14v-96z" fill="#7fe3c0"/><path d="M342 178v124l-32-14v-96z" fill="#14906b"/><path d="M150 302l40 46 18-34-26-26z" fill="#27b086"/><path d="M342 302l-40 46-18-34 26-26z" fill="#085c44"/><path d="M190 348h112l-18-34h-76z" fill="#0c6e52"/>
+<path d="M208 166h76l26 26v96l-26 26h-76l-26-26v-96z" fill="url(#g2)"/><path d="M208 166h44l-70 92v-66z" fill="#9df0d3"/><path d="M284 314h-30l56-74v48z" fill="#0a7556"/><path d="M262 166h14l-94 122v-18z" fill="#c9f9e8"/>
+<path d="M96 60l5 14 14 5-14 5-5 14-5-14-14-5 14-5zM398 196l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#ffc233"/></svg>
+</div></div>
+<style>
+.fit{background:var(--bg);border-block:1px solid var(--line);padding-block:22px}.fit .in{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.fit strong{flex:1 1 100%}.fit button{background:var(--tint);color:var(--link);border:1px solid transparent;border-radius:8px;min-height:44px;padding:6px 14px;font-weight:500}.fit button:hover{background:var(--em2);color:#fff}
+.tools{padding-block:34px 56px}.find{max-width:420px;margin-bottom:26px}
+.grp{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 28px;border-top:1px solid var(--line);padding-block:22px 26px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:2px 14px}
+.list a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:10px;border-radius:10px;text-decoration:none;color:var(--ink)}.list a:hover{background:var(--soft)}
+.list b{display:block;font-weight:700;line-height:1.25}.list small{font-size:14px;color:var(--mute);line-height:1.3;display:block}
+.ico{width:44px;height:44px;border-radius:9px;background:var(--tint);display:grid;place-items:center;color:var(--link)}.list a:hover .ico{background:var(--em2);color:#fff}
+.ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:860px){.grp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="fit pad" id="fit" hidden><div class="in"></div></div>
+<div class="tools pad" id="tools"><div class="in"><input class="find" id="find" type="search" placeholder="Search tools, such as compress or Word" aria-label="Search tools"><div id="groups"></div><p id="none" hidden>No tool matches that. Try a shorter word.</p></div></div>
+</section>
+<style>
+.work{padding-block:28px 48px}.work h1{font-size:clamp(30px,4vw,42px)}.lead{color:var(--mute);margin-top:6px;max-width:44em}
+.drop{margin-top:22px;border:2px dashed light-dark(#7cc9ae,#3b7f69);border-radius:14px;background:var(--soft);min-height:260px;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;text-align:center;padding:24px}
+.drop small{font-size:15px;color:var(--mute)}.text{background:none;border:0;text-decoration:underline;color:var(--link);min-height:44px}
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;margin-top:22px;align-items:start}
+.desk{background:var(--desk);border-radius:14px;padding:16px;min-height:300px}
+.side{display:grid;gap:14px;position:sticky;top:76px}.side label{display:grid;gap:4px;font-weight:500}.side label.ck{grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:center}.side .hint,.note{font-size:14px;color:var(--mute);line-height:1.4}
+.side .go{min-height:52px;font-size:18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.card{background:var(--bg);border-radius:8px;padding:8px;position:relative;border:2px solid transparent;user-select:none;touch-action:manipulation}
+.card .th{height:150px;display:grid;place-items:center;overflow:hidden}.card canvas,.card img{max-width:100%;max-height:150px;background:#fff;box-shadow:0 1px 4px #0004;transition:transform .15s}
+.card .nm{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;margin-top:6px}
+.card .mini{display:flex;justify-content:center;gap:2px}.mini button{border:0;background:none;width:32px;height:32px;border-radius:6px;padding:4px}.mini button:hover{background:var(--soft)}.mini svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}
+.card.on{border-color:var(--gold)}.card.on::after{content:"✓";position:absolute;top:6px;right:6px;background:var(--gold);color:#1d1500;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-weight:700}
+.card.bad{border-color:var(--red)}.card.bad .th{opacity:.35}.card.bad::after{content:"✕";background:var(--red);color:var(--bg)}
+.card.cut{border-right:4px dashed var(--gold)}.card.drag{opacity:.4}.card.pick{cursor:pointer}
+.msg{margin-top:16px;padding:14px 16px;border-radius:10px;background:var(--soft)}.msg.err{border:2px solid var(--red)}
+progress{width:100%;height:14px;accent-color:var(--em2)}
+.done{margin-top:22px;background:var(--soft);border-radius:14px;padding:22px;display:grid;gap:16px}.out{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--bg);border-radius:10px;padding:10px 12px}.out input{flex:1 1 200px;width:auto}.out span{font-size:15px;color:var(--mute);white-space:nowrap}
+.next{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:700px){.ed .tb:first-child{flex-wrap:nowrap;overflow-x:auto}.ed .tb:first-child>*{flex:none}.ed .tb .sp{flex:0 0 8px}.view{padding:10px}}
+@media(max-width:820px){.bench{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+/* page views and editor */
+.ed{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:clip}
+.tb{display:flex;flex-wrap:wrap;gap:4px;padding:8px;background:var(--bg);border-bottom:1px solid var(--line);align-items:center;position:sticky;top:60px;z-index:12}
+.tb button{min-height:44px;min-width:44px;border:0;border-radius:8px;background:none;padding:4px 8px;display:flex;gap:6px;align-items:center;justify-content:center;font-size:15px}.tb button:hover{background:var(--soft)}.tb button[aria-pressed=true]{background:var(--em2);color:#fff}
+.tb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}.tb .sp{flex:1}.tb select{width:auto;min-height:40px}.tb input[type=number]{width:76px;min-height:40px}
+.view{background:var(--desk);padding:16px;height:min(74vh,900px);overflow:auto}
+.pg{position:relative;margin:0 auto 18px;background:#fff;box-shadow:0 2px 10px #0003;color:#000;color-scheme:light}.pg canvas{position:absolute;inset:0;width:100%;height:100%}.pg .ov{position:absolute;inset:0;overflow:hidden}
+.pn{position:absolute;left:0;top:-1px;transform:translateX(-100%);padding-right:6px;font-size:13px;color:var(--mute)}
+.obj{position:absolute;cursor:move;touch-action:none}.obj.sel{outline:2px solid #0b7a5b;outline-offset:2px}.obj svg,.obj img{width:100%;height:100%;display:block;overflow:visible}
+.obj .tx{white-space:pre;line-height:1.2;outline:0;min-width:8px;cursor:move}.obj.sel .tx{cursor:text}
+.hd{position:absolute;right:-11px;bottom:-11px;width:20px;height:20px;border-radius:50%;background:#ffc233;border:2px solid #0b7a5b;cursor:nwse-resize;touch-action:none}
+.ln{position:absolute;cursor:text;border-radius:2px}.ln:hover{background:#ffc23355;outline:1px solid #c78f00}
+.fld{position:absolute!important;min-height:0!important;padding:0 3px!important;border:1px solid #0b7a5b!important;border-radius:2px!important;background:#e3f6eecc!important;color:#000}
+.mk{position:absolute;border-radius:2px;mix-blend-mode:multiply}
+.crop{position:absolute;outline:9999px solid #0008;border:2px solid #ffc233;cursor:move;touch-action:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+dialog{border:0;border-radius:14px;padding:22px;background:var(--bg);color:var(--ink);width:min(94vw,480px)}dialog::backdrop{background:#04140ecc}dialog form,dialog .f{display:grid;gap:14px}.sig{width:100%;height:180px;border:1px solid var(--line);border-radius:8px;background:#fff;touch-action:none;cursor:crosshair}
+#stage{position:fixed;left:-20000px;top:0;color:#000;background:#fff;color-scheme:light;width:max-content;font:16px/1.4 Calibri,Carlito,Arial,sans-serif}
+</style>
+<section id="tool-view" class="pad"><div class="in work"><h1>PDF to Excel</h1><p class="lead">Pull tables into an XLSX sheet.</p><noscript><p class="msg">This tool needs JavaScript. Turn it on in your browser and reload the page.</p></noscript></div></section>
+<section class="about pad" data-about="pdf-to-excel"><div class="in"><div><h2>How it works</h2><ol><li>Choose your PDF, or drop it on the page.</li><li>Choose one sheet per page or everything on one sheet.</li><li>Download the result.</li></ol></div><div><h2>Good to know</h2><h3>Are numbers real numbers?</h3><p>Yes, amounts and percentages become numbers you can add up, including Indian commas such as 1,23,456.</p><h3>What about scanned tables?</h3><p>Run the file through OCR PDF first, then check the figures.</p></div></div></section>
+</main>
+<style>
+footer{background:var(--deep);color:#cfe3da;padding-block:30px;font-size:15px}footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px}footer h3{color:#fff;margin-bottom:6px}
+</style>
+<footer class="pad"><div class="in">
+<div><h3>Where your files go</h3><p>Nowhere. Each tool opens the file in this tab, works on it and hands it back. Close the tab and it is gone.</p></div>
+<div><h3>What to expect</h3><p>PDF to Word, Excel and PowerPoint rebuild the layout, so check complex pages. Very large files depend on your device's memory.</p></div>
+<div><h3>Private details</h3><p>Editing covers old text, it does not erase it. To remove something for good, use <a href="redact-pdf" style="color:#fff">Redact PDF</a>.</p></div>
+</div><div class="in foot"><a href="privacy">Privacy</a><a href="terms">Terms</a><a href="contact">Contact</a><a href="licences.txt">Open-source licences</a></div></footer>
+<dialog id="dlg"></dialog>
+<div id="stage" aria-hidden="true"></div>
+<script src="site.js"></script>
+<script src="core.js"></script>
+<script src="convert.js"></script>
+<script src="editor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
