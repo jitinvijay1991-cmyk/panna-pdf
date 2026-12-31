@@ -66,13 +66,7 @@ RUN.crop = async ([f], o, tick, box) => {
 };
 
 /* ---------- compress, repair, security ---------- */
-RUN.compress = async (files, o, tick) => {
-  const r = [], set = { light: [2200, .82], normal: [1500, .68], strong: [1000, .5] }[o.level];
-  for (const f of files) {
-    let bytes;
-    if (o.level === 'pages') {
-      const v = await viewPdf(f), pg = []; await each(v.numPages, async i => { const p = await v.getPage(i + 1), vp = p.getViewport({ scale: 1 }); pg.push({ w: vp.width, h: vp.height, blob: await toBlob(await render(p, 100 / 72), 'image/jpeg', .55), words: wordsOf(await layout(p)) }); }, tick); bytes = await pagesFromPictures(pg);
-    } else {
+async function lighterPictures(f, set, tick) { // same pages and text, smaller pictures inside
       const d = await loadLib(f), L = libs.PDFLib, N = s => L.PDFName.of(s), all = d.context.enumerateIndirectObjects().filter(([, x]) => x instanceof L.PDFRawStream && x.dict.lookup(N('Subtype')) === N('Image'));
       await each(all.length, async i => {
         const [ref, s] = all[i], D = s.dict, W = D.lookup(N('Width'))?.asNumber?.(), H = D.lookup(N('Height'))?.asNumber?.(), bpc = D.lookup(N('BitsPerComponent'))?.asNumber?.(); let F = D.lookup(N('Filter')); if (F instanceof L.PDFArray) F = F.size() === 1 ? F.lookup(0) : null;
@@ -88,8 +82,26 @@ RUN.compress = async (files, o, tick) => {
         const nd = {}; for (const [key, val] of D.entries()) if (!['Filter', 'DecodeParms', 'Length', 'Width', 'Height', 'ColorSpace'].includes(key.decodeText())) nd[key.decodeText()] = val;
         d.context.assign(ref, d.context.stream(j, { ...nd, Width: c.width, Height: c.height, ColorSpace: 'DeviceRGB', Filter: 'DCTDecode' }));
       }, tick, 'Picture');
-      bytes = await saveLib(d);
-    }
+      return saveLib(d);
+}
+async function asPictures(f, dpi, q, tick, limit, text = true) { // every page as one picture; gives up early once over the limit
+  const v = await viewPdf(f), pg = []; let sum = 0;
+  for (let i = 0; i < v.numPages; i++) { tick(i / v.numPages, `Page ${i + 1} of ${v.numPages}`); const p = await v.getPage(i + 1), vp = p.getViewport({ scale: 1 }), blob = await toBlob(await render(p, dpi / 72), 'image/jpeg', q); sum += blob.size + 400; if (limit && sum > limit) return null; pg.push({ w: vp.width, h: vp.height, blob, words: text ? wordsOf(await layout(p)) : [] }); await pause(); }
+  return pagesFromPictures(pg);
+}
+async function toSize(f, kb, tick) { // tries the gentlest way first and stops at the first one that fits
+  const limit = kb * 1024, note = (b, t) => ({ bytes: b, note: t }); if (f.size <= limit) return note(null, `Already under ${kb} KB, so the original is returned`);
+  let best = null, step = 0; const say = (x, s) => tick(Math.min(.98, (step + x) / 15), `Trying to reach ${kb} KB. ${s || ''}`), keep = b => { if (b && (!best || b.length < best.length)) best = b; return b && b.length <= limit; };
+  for (const set of [[2200, .82], [1500, .68], [1000, .5], [700, .4]]) { if (keep(await lighterPictures(f, set, say))) return note(best, `Under ${kb} KB, text kept (was ${size(f.size)})`); step++; }
+  for (const [dpi, q] of [[170, .7], [150, .6], [130, .5], [110, .45], [96, .4], [84, .35], [72, .3], [60, .25], [50, .2]]) { if (keep(await asPictures(f, dpi, q, say, limit, false))) return note(best, `Under ${kb} KB (was ${size(f.size)}). Pages became pictures${dpi < 90 ? ', so check that small text is readable' : ''}`); step++; }
+  const last = await asPictures(f, 50, .2, say, 0, false); keep(last); return note(best.length < f.size ? best : null, `Could not reach ${kb} KB. This is the smallest result; split the file or remove pages`);
+}
+RUN.compress = async (files, o, tick) => {
+  const r = [], set = { light: [2200, .82], normal: [1500, .68], strong: [1000, .5] }[o.level];
+  if (o.level === 'size' && !(+o.kb >= 10)) throw new Error('Type a size of at least 10 KB.');
+  for (const f of files) {
+    if (o.level === 'size') { const t = await toSize(f, +o.kb, tick), x = out(base(f.name) + ((t.bytes || f).length > o.kb * 1024 ? ' compressed.pdf' : ` ${o.kb}kb.pdf`), t.bytes || f); x.note = t.note; r.push(x); continue; }
+    const bytes = o.level === 'pages' ? await asPictures(f, 100, .55, tick) : await lighterPictures(f, set, tick);
     const small = bytes.length < f.size, o2 = out(base(f.name) + ' compressed.pdf', small ? bytes : f);
     o2.note = small ? `${Math.round((1 - bytes.length / f.size) * 100)}% smaller (was ${size(f.size)})` : 'Already compact, so the original is returned'; r.push(o2);
   }
@@ -140,7 +152,11 @@ RUN.fromImages = async (files, o, tick) => {
     let W, H; if (o.page === 'fit') { W = w * .75 * Math.min(1, 1200 / w) + 2 * m; H = (W - 2 * m) * h / w + 2 * m; } else { [W, H] = { a4: [595.28, 841.89], letter: [612, 792] }[o.page]; if (o.turn === 'land' || (o.turn === 'auto' && w > h)) [W, H] = [H, W]; }
     const s = Math.min((W - 2 * m) / w, (H - 2 * m) / h); pg.push({ W, H, w: w * s, h: h * s, blob: await toBlob(c, 'image/jpeg', .9) });
   }, tick, 'Picture');
-  await need('PDFLib'); const make = async list => { const d = await libs.PDFLib.PDFDocument.create(); for (const p of list) d.addPage([p.W, p.H]).drawImage(await d.embedJpg(await bytesOf(p.blob)), { x: (p.W - p.w) / 2, y: (p.H - p.h) / 2, width: p.w, height: p.h }); return saveLib(d); };
+  await need('PDFLib'); const make = async list => { const d = await libs.PDFLib.PDFDocument.create(); const per = o.page !== 'fit' && +o.per > 1 ? +o.per : 1;
+    if (per === 1) { for (const p of list) d.addPage([p.W, p.H]).drawImage(await d.embedJpg(await bytesOf(p.blob)), { x: (p.W - p.w) / 2, y: (p.H - p.h) / 2, width: p.w, height: p.h }); return saveLib(d); }
+    const [W, H] = { a4: [595.28, 841.89], letter: [612, 792] }[o.page], cols = per === 4 ? 2 : 1, rows = 2, gap = 14, cw = (W - 2 * m - gap * (cols - 1)) / cols, ch = (H - 2 * m - gap * (rows - 1)) / rows;
+    for (let i = 0; i < list.length; i += per) { const pg2 = d.addPage([W, H]); for (let j = 0; j < per && list[i + j]; j++) { const q = list[i + j], k = Math.min(cw / q.w, ch / q.h), w = q.w * k, h = q.h * k; pg2.drawImage(await d.embedJpg(await bytesOf(q.blob)), { x: m + (j % cols) * (cw + gap) + (cw - w) / 2, y: H - m - Math.floor(j / cols) * (ch + gap) - (ch + h) / 2, width: w, height: h }); } }
+    return saveLib(d); };
   if (o.one === false) { const r = []; for (let i = 0; i < pg.length; i++) r.push(out(base(files[i].name) + '.pdf', await make([pg[i]]))); return r; }
   return [out(files.length > 1 ? 'pictures.pdf' : base(files[0].name) + '.pdf', await make(pg))];
 };
